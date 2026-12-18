@@ -1,0 +1,27 @@
+# Private workspaces and generated material
+/projects/
+/project/
+/archives/
+/runs/
+/experiments/
+/artifacts/
+/build/
+/tmp/
+/.tmp/
+/.runtime/
+/cache/
+/envs/
+**/agent-memory/
+**/worktrees/
+**/settings.local.*
+**/_raw/
+**/.env
+**/.env.*
+*.pem
+*.key
+*.pfx
+*.log
+*.pid
+*.sock
+__pycache__/
+*.py[cod]

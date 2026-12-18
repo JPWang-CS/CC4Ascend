@@ -1,0 +1,23 @@
+{
+  "_comment": "上游版本锚点。拉新 vendor 后更新此文件，再重跑 scripts/apply_patches.py。",
+  "source_repo": "cv-fusion-design-generation-agent",
+  "branch": "CV-Fusion-Agent-opencode",
+  "commit": "9ad6a90d136865149e4afc7b2895fe7b14e03e4a",
+  "commit_subject": "Remove legacy standalone AscendC-Agent docs/rule (unused by CV pipeline)",
+  "commit_date": "2026-07-22 19:35:53 +0800",
+  "vendored_at": "2026-07-29",
+  "vendored_paths": [
+    "ascendskills/skills/ascendc-cv-design2code-auto/references/cv_fusion/debug -> vendor/cv-debug-pkg/debug",
+    "ascendskills/skills/ascendc-cv-design2code-auto/references/cv_fusion/knowledge -> vendor/cv-debug-pkg/knowledge",
+    "ascendskills/agents/cv-fusion-debug-agent.md -> vendor/cv-debug-pkg/agents/"
+  ],
+  "sync_procedure": [
+    "1. 从上游拉取新版本，覆盖 vendor/cv-debug-pkg/",
+    "2. 更新本文件的 commit / commit_date / vendored_at",
+    "3. 重跑 python3 scripts/apply_patches.py",
+    "4. 若 verify 报出新的残留，说明上游新增了耦合点，补 apply_patches.py 的规则",
+    "5. 跑 tests/ 全量回归",
+    "6. L4 端到端回归：用 GMMA4W4 task1 作为已知样本，看能否复现同等结构完备度"
+  ],
+  "long_term": "把 51 处变量化与 3 处固化点参数化提交回上游，patch 归零，分叉消失"
+}
